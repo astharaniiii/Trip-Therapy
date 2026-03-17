@@ -1,0 +1,78 @@
+<div class="destinations-container">
+
+<div class="header-section">  
+<h1>Explore Destinations</h1>
+<p>Discover your favorite destinations and plan your perfect trip</p>
+</div> 
+
+<div class="controls">
+
+<input 
+type="text" 
+placeholder="Search destination..." 
+[(ngModel)]="searchText"
+/>
+
+<select [(ngModel)]="selectedType">
+<option value="">All</option>
+<option value="Beaches">Beaches</option>
+<option value="Mountains">Mountains</option>
+<option value="Cities">Cities</option>
+<option value="Temples">Temples</option>
+<option value="Adventures">Adventures</option>
+<option value="Historical">Historical</option>
+<option value="Deserts">Deserts</option>
+<option value="Nature">Nature</option>
+</select>
+
+</div>
+
+<h2 class="section-title">Available Destinations</h2>
+
+<div class="cards">
+<div class="card" *ngFor="let place of filteredDestinations">
+<button class="wishlist-btn">❤️</button>
+<img [src]="place.image">
+<h3>{{place.name}}</h3>
+<p>{{place.description}}</p>
+
+<div class="recent-section" *ngIf="recentDestinations.length">
+<h2>Recently Viewed</h2>
+<div class="cards">
+<div class="card" *ngFor="let place of recentDestinations">
+<img [src]="place.image">
+<h3>{{place.name}}</h3>
+</div>
+</div>
+</div>
+
+<button class="details-btn" (click)="openDetails(place)">
+View Details
+</button>
+
+</div>
+
+</div>
+
+<!-- Modal moved outside cards -->
+
+<div class="modal" *ngIf="selectedDestination">
+<div class="modal-content">
+<span class="close-btn" (click)="closeDetails()">×</span>
+<img [src]="selectedDestination.image">
+<h2>{{selectedDestination.name}}</h2>
+<p>{{selectedDestination.description}}</p>
+
+
+
+<button (click)="goToBooking(selectedDestination)", class="book-btn">
+Book Trip
+</button>
+
+
+
+</div>
+
+</div>
+
+</div>

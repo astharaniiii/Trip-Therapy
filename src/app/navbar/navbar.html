@@ -1,0 +1,45 @@
+<nav class="navbar">
+
+  <div class="logo">
+    <div class="left">
+    <a routerLink="/">TripTherapy</a>
+  </div>
+  </div>
+<div class="menu">
+  <ul class="nav-links">
+    <li><a routerLink="/">Home</a></li>
+    <li><a routerLink="/explore">Explore</a></li>
+    <li><a routerLink="/plan">Plan Trip</a></li>
+    <li><a routerLink="/packages">Packages</a></li>
+    
+    <li><a routerLink="/tools">&#10084; Wishlist</a></li>
+    <a routerLink="/history">Booking History</a>
+  </ul>
+</div>  
+
+ <!-- NOT LOGGED IN -->
+  <div class="auth-links" *ngIf="!user">
+    <a (click)="goToLogin()">Login</a>
+    <span>/</span>
+    <a (click)="goToLogin()">Sign in</a>
+  </div>
+
+  <!-- LOGGED IN -->
+ <div class="profile" *ngIf="user" (click)="toggleProfile()">
+   <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" />
+ </div>
+
+ <div class="profile-menu" *ngIf="showProfile">
+  <p><b>{{user?.firstName}} {{user?.lastName}}</b></p>
+  <p>{{user?.email}}</p>
+  <p>{{user?.phone}}</p>
+  <hr>
+  <p routerLink="/wishlist">Wishlist</p>
+  <p routerLink="/history">Booking History</p>
+  <hr>
+  <p class="logout" (click)="logout()">Logout</p>
+  </div>
+
+  <button (click)="toggleDarkMode()">🌙</button>
+
+</nav>

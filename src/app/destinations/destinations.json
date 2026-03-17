@@ -1,0 +1,17 @@
+[
+  {
+    "name": "Goa",
+    "description": "Beautiful beach destination famous for nightlife",
+    "image": "assets/Goa.jpg"
+  },
+  {
+    "name": "Manali",
+    "description": "Popular hill station in Himachal Pradesh",
+    "image": "assets/Manali.jpg"
+  },
+  {
+    "name": "Jaipur",
+    "description": "The pink city full of heritage and forts",
+    "image": "assets/jaipur.jpg"
+  }
+]

@@ -1,0 +1,210 @@
+.hero{
+height:90vh;
+background-image: url('/assets/firstimg.jpg');
+background-size:cover;
+background-position:center;
+background-repeat:no-repeat;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+position:relative;
+}
+
+.hero::before{
+content:"";
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+pointer-events: none;
+background:rgba(0,0,0,0.4);
+}
+
+.hero-text{
+position:relative;
+color:white;
+}
+
+.hero-text h1{
+font-size:60px;
+font-weight:bold;
+}
+
+.hero-text p{
+font-size:20px;
+margin-top:10px;
+}
+
+.discover-btn{
+margin-top:20px;
+padding:12px 28px;
+font-size:16px;
+border:none;
+border-radius:6px;
+background:#00c896;
+color:white;
+cursor:pointer;
+transition:0.3s;
+}
+
+.discover-btn:hover{
+background:#009e78;
+transform:scale(1.05);
+}
+.hero img {
+  width: 100%;
+  height: 100vh;
+  object-fit: cover;
+}
+.hero {
+  position: relative;
+  height: 100vh;
+}
+.navbar{
+background:transparent;
+color:white;
+}
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+
+  background: rgba(0,0,0,0.6);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  z-index: 1000; /* 🔥 ensures it's above everything */
+}
+
+.modal-content{
+background:white;
+padding:20px;
+border-radius:10px;
+width:300px;
+display:flex;
+flex-direction:column;
+gap:10px;
+text-align: center;
+position: relative;
+
+}
+
+.modal-content input {
+  width: 100%;
+  padding: 10px;
+  margin: 8px 0;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  color: black;
+  background: white;
+}
+
+.modal-content button{
+background:#00c896;
+color:white;
+border:none;
+padding:10px;
+border-radius:6px;
+cursor:pointer;
+}
+
+.close-btn{
+position:absolute;
+top:10px;
+right:15px;
+cursor:pointer;
+}
+
+.link{
+color:blue;
+cursor:pointer;
+}
+.hero {
+  height: 100vh;
+  background: url('/assets/firstimg.jpg') center/cover no-repeat;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;   /* 🔥 CENTER EVERYTHING */
+  text-align: center;
+  color: white;
+}
+
+.hero-text h1 {
+  font-size: 48px;
+  font-weight: 700;
+}
+
+.hero-text p {
+  margin-top: 10px;
+  font-size: 18px;
+}
+.hero-text,
+.hero-buttons {
+  position: relative;
+  z-index: 10;
+}
+
+/* BUTTONS FIX */
+.hero-buttons {
+  margin-top: 30px;
+  display: flex;
+  gap: 20px;
+  justify-content: center;  /* 🔥 CENTER BUTTONS */
+  align-items: center;
+}
+
+/* BUTTON STYLE */
+.explore-btn, .login-btn {
+  padding: 12px 25px;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.explore-btn {
+  background: #00c896;
+  color: white;
+}
+
+.login-btn {
+  background: #00c896;
+  color: white;
+}  
+.close-btn {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  font-size: 25px;
+  color: black;
+  cursor: pointer;
+  z-index: 1000;
+}
+.password-box {
+  position: relative;
+}
+
+.password-box span {
+  position: absolute;
+  right: 10px;
+  top: 12px;
+  cursor: pointer;
+}
+
+.error {
+  color: red;
+  font-size: 13px;
+  margin-top: 5px;
+}
+
+.strength {
+  font-size: 13px;
+  color: #555;
+}

@@ -1,0 +1,117 @@
+.navbar {
+  position: absolute;
+  top: 0;
+  width: 100%;
+  background: transparent;
+  z-index: 1000;
+  display: flex;
+  justify-content: space-between;
+  padding: 15px 40px;
+}
+
+.navbar a {
+  color: white;
+  text-decoration: none;
+  margin: 0 15px;
+  font-weight: 500;
+}
+
+.logo a{
+font-size:24px;
+font-weight:bold;
+text-decoration:none;
+color:white;
+}
+
+.nav-links{
+display:flex;
+list-style:none;
+gap:25px;
+}
+
+.nav-links a{
+text-decoration:none;
+color:white;
+font-size:16px;
+transition:0.3s;
+}
+
+.nav-links a:hover{
+color:#00c9a7;
+}
+
+.nav-buttons{
+display:flex;
+gap:10px;
+}
+
+.plan-btn{
+background:#00c9a7;
+border:none;
+padding:8px 18px;
+border-radius:5px;
+color:white;
+cursor:pointer;
+}
+.auth-links {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.auth-links a {
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.auth-links span {
+  color: white;
+}
+
+.navbar{
+background:#0f172a;
+color:black;
+}
+.auth-links a:hover {
+  color: #00d4ff;
+}
+
+.profile {
+  cursor: pointer;
+  font-size: 20px;
+  margin-left: 15px;
+}
+
+/* DROPDOWN */
+.profile-menu {
+  position: absolute;
+  top: 60px;
+  right: 20px;
+  background: white;
+  padding: 15px;
+  border-radius: 10px;
+  width: 200px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+  z-index: 1000;
+}
+
+.profile-menu p {
+  margin: 8px 0;
+  cursor: pointer;
+}
+
+.profile-menu hr {
+  margin: 10px 0;
+}
+
+.profile img{
+  width:32px;
+  height:32px;
+  border-radius:50%;
+  cursor:pointer;
+}
+
+.logout {
+  color: red;
+}

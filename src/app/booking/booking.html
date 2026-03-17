@@ -1,0 +1,117 @@
+<div class="booking-wrapper">
+
+<div class="booking-page">
+
+<h1>Plan Your Trip</h1>
+
+<label>Select Destination</label>
+
+<select [(ngModel)]="selectedDestination">
+<option value="">Choose Destination</option>
+<option *ngFor="let place of destinations" [ngValue]="place">
+{{place.name}}
+</option>
+</select>
+
+<div class="booking-layout">
+
+<!-- LEFT SIDE -->
+<div class="tour-section" *ngIf="selectedDestination">
+
+<h2>Available Tours</h2>
+
+<div class="tour-card" *ngFor="let tour of selectedDestination.tours">
+<h3>{{tour.name}}</h3>
+<p><b>Price:</b> ₹{{tour.price}}</p>
+<p><b>Duration:</b> {{tour.duration}}</p>
+<p>{{tour.description}}</p>
+<button (click)="selectedTour = tour">Select Tour</button>
+</div>
+</div>
+
+<!-- RIGHT SIDE -->
+<div class="form-section">
+
+<h2>Book Your Trip</h2>
+
+<form #bookingForm="ngForm" (ngSubmit)="submitBooking()" novalidate>
+
+<label>Travel Date</label>
+<input type="date" [(ngModel)]="booking.date" name="date">
+
+<label>Number of People</label>
+<input
+type="number"
+name="people"
+[(ngModel)]="booking.people"
+min="1"
+required
+#people="ngModel"
+/>
+<div *ngIf="selectedTour">
+<p><b>Price per person:</b> ₹{{selectedTour.price}}</p>
+<p><b>Total Price:</b> ₹{{getTotalPrice()}}</p>
+</div>
+
+<div *ngIf="people.invalid && people.touched" class="error">
+Minimum 1 person required
+</div>
+
+<label>Full Name</label>
+<input
+type="text"
+name="name"
+[(ngModel)]="booking.name"
+required
+#name="ngModel"
+/>
+
+<div *ngIf="name.invalid && name.touched" class="error">
+Name is required
+</div>
+
+<label>Email</label>
+<input
+type="email"
+name="email"
+[(ngModel)]="booking.email"
+required
+email
+#email="ngModel"
+/>
+
+<div *ngIf="email.invalid && email.touched" class="error">
+Enter valid email
+</div>
+
+<label>Phone</label>
+<input
+type="tel"
+name="phone"
+[(ngModel)]="booking.phone"
+required
+#phone="ngModel"
+/>
+
+<div *ngIf="phone.invalid && phone.touched" class="error">
+Phone number required
+</div>
+
+<button type="submit" [disabled]="bookingForm.invalid">
+Submit Booking
+</button>
+
+<div class="trip-summary" *ngIf="selectedTour">
+<h3>Trip Summary</h3>
+<p><b>Destination:</b> {{selectedDestination?.name}}</p>
+<p><b>Tour:</b> {{selectedTour.name}}</p>
+<p><b>Date:</b> {{booking.date}}</p>
+<p><b>People:</b> {{booking.people}}</p>
+<p><b>Total Price:</b> ₹{{getTotalPrice()}}</p>
+
+</div>
+</form>
+</div>
+</div>
+</div>
+</div>

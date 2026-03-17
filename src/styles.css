@@ -1,1 +1,22 @@
 /* You can add global styles to this file, and also import other style files */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body{
+    margin: 0;
+}
+.dark-mode{
+background:#1e1e1e;
+color:white;
+}
+
+.dark-mode .card{
+background:#2c2c2c;
+}
+
+.dark-mode button{
+background:#444;
+color:white;
+}
